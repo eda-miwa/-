@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ポスター（テンプレート）</title>
+  <style>
+    /* リセット */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+      background:#f6f7fb;color:#111;display:flex;align-items:center;justify-content:center;padding:24px;
+    }
+
+    /* ポスターボード */
+    .poster{
+      width:900px; /* 編集して印刷サイズに合わせてください（例: A3横は420mm×297mmをpxに換算） */
+      max-width:100%;
+      background:#fff;border-radius:12px;box-shadow:0 8px 30px rgba(20,20,40,0.08);overflow:hidden;
+      display:grid;grid-template-columns:1fr 380px;gap:0;
+    }
+
+    /* 左カラム（メインビジュアル／概要） */
+    .main{
+      padding:40px 36px;display:flex;flex-direction:column;gap:20px;align-items:flex-start;justify-content:center;
+    }
+
+    .hero{
+      width:100%;height:220px;border-radius:8px;overflow:hidden;background:linear-gradient(135deg,#cfe9ff,#f1f7ff);display:flex;align-items:center;justify-content:center;color:#064e93;font-weight:700;font-size:22px;
+    }
+
+    .title{
+      font-size:34px;font-weight:800;line-height:1.05;color:#0b2b4a;margin-top:6px;
+    }
+    .subtitle{font-size:16px;color:#3b556e;margin-top:6px}
+
+    .body-text{font-size:15px;color:#26313b;line-height:1.8;margin-top:12px}
+
+    .cta-row{display:flex;gap:12px;margin-top:18px}
+    .btn{padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:700;display:inline-block}
+    .btn-primary{background:#0b72d4;color:white}
+    .btn-outline{border:2px solid #0b72d4;color:#0b72d4;background:transparent}
+
+    /* 右カラム（情報カード） */
+    .info{
+      background:#fafbfd;padding:28px 24px;border-left:1px solid #eef2f7;display:flex;flex-direction:column;gap:14px;align-items:stretch;justify-content:flex-start
+    }
+
+    .info h4{font-size:14px;color:#233040;margin-bottom:6px}
+    .meta{background:#fff;padding:12px;border-radius:8px;box-shadow:inset 0 1px 0 rgba(0,0,0,0.02);display:flex;flex-direction:column;gap:8px}
+
+    .row{display:flex;justify-content:space-between;align-items:center}
+    .label{font-size:13px;color:#53606b}
+    .value{font-weight:700;color:#122233}
+
+    .small{font-size:12px;color:#6b7782}
+
+    /* footer */
+    .footer{margin-top:18px;font-size:12px;color:#6b7782}
+
+    /* 印刷用（A3/A4などに合わせて調整） */
+    @media print{
+      body{background:white}
+      .poster{box-shadow:none;border-radius:0;width:100%;max-width:none}
+    }
+
+    /* レスポンシブ */
+    @media (max-width:880px){
+      .poster{grid-template-columns:1fr;}
+      .hero{height:160px}
+      .info{order:2}
+    }
+  </style>
+</head>
+<body>
+  <article class="poster" role="region" aria-label="ポスター">
+    <section class="main">
+      <div class="hero" id="hero">画像を差し替えてください</div>
+      <h1 class="title" id="title">イベント名・ポスタータイトルをここに</h1>
+      <div class="subtitle" id="subtitle">副題やキャッチコピーを短く入れましょう</div>
+
+      <p class="body-text" id="description">
+        ここに本文（目的・内容・見どころ）を入れてください。読みやすいように短めの段落に分け、ポイントは太字やアイコンで強調すると効果的です。QRコードやリンクで詳しい情報へ誘導できます。
+      </p>
+
+      <div class="cta-row">
+        <a href="#" class="btn btn-primary">参加登録</a>
+        <a href="#" class="btn btn-outline">詳細を見る</a>
+      </div>
+
+      <div class="footer small">主催：○○／問い合わせ：email@example.com</div>
+    </section>
+
+    <aside class="info">
+      <h4>開催情報</h4>
+      <div class="meta">
+        <div class="row"><div class="label">日時</div><div class="value" id="date">2025年12月XX日 13:00〜16:00</div></div>
+        <div class="row"><div class="label">場所</div><div class="value" id="place">○○大学 ○○教室</div></div>
+        <div class="row"><div class="label">対象</div><div class="value" id="target">学内・学外どなたでも</div></div>
+        <div class="row"><div class="label">参加費</div><div class="value" id="fee">無料</div></div>
+      </div>
+
+      <h4>スピーカー</h4>
+      <div class="meta small">
+        <div><strong>氏名：</strong> 山田 太郎</div>
+        <div><strong>肩書：</strong> ○○大学 教授</div>
+      </div>
+
+      <h4>アクセス</h4>
+      <div class="meta small">
+        <div>最寄駅：○○駅 徒歩8分</div>
+        <div>交通：バス○番乗り場から〜</div>
+      </div>
+
+      <h4>QR</h4>
+      <div class="meta" style="align-items:center;justify-content:center">
+        <!-- QRコード画像を差し替えてください -->
+        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><rect width='100%' height='100%' fill='%23f3f6f9'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-size='10' fill='%23687282'>QRを差し替えてください</text></svg>" alt="QRコード" style="width:120px;height:120px;border-radius:6px;background:white">
+      </div>
+
+    </aside>
+  </article>
+
+  <!-- 使い方メモ（編集用。提出時は削除して可） -->
+  <!--
+    編集ポイント:
+    - hero の中身を <img> に差し替えてください（例: <div class="hero"><img src="poster.jpg" alt="" style="width:100%;height:100%;object-fit:cover"></div>)
+    - 書式を印刷用に合わせる場合、CSS の .poster width を調整
+    - カラーテーマを変える場合は .btn-primary と .hero の背景を編集
+    - QRコードは外部サービスで作成後 <img> src に差し替え
+  -->
+</body>
+</html>
